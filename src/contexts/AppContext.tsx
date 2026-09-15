@@ -93,7 +93,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       options: { data: { role, name } },
     });
     if (error) return { error: error.message };
-    if (data.user && data.session) await loadUser(data.user.id);
+    if (!data.user || !data.session) {
+      return { error: "Account created, but no active session was returned. Please sign in." };
+    }
+    await loadUser(data.user.id);
     return {};
   }, [loadUser]);
 

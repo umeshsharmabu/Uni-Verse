@@ -5,10 +5,17 @@ import type { Database } from './types';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
+
+// Keep the UI renderable when someone starts the app before creating .env.local.
+// Auth and data operations will still require the real Supabase variables.
+const clientUrl = SUPABASE_URL || 'https://azyzhopfwiihmxxlxsbd.supabase.co';
+const clientKey = SUPABASE_PUBLISHABLE_KEY || 'missing-supabase-publishable-key';
+
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+export const supabase = createClient<Database>(clientUrl, clientKey, {
   auth: {
     storage: localStorage,
     persistSession: true,

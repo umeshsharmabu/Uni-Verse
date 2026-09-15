@@ -4,13 +4,6 @@ import { Mail, Lock, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useApp } from "@/contexts/AppContext";
-import { toast } from "@/hooks/use-toast";
-
-const validDomains = [".edu", ".ac.in", ".ac.uk", ".edu.in", ".college.edu"];
-
-function isValidCollegeEmail(email: string): boolean {
-  return validDomains.some((domain) => email.toLowerCase().endsWith(domain));
-}
 
 type Role = "student" | "organisation";
 
@@ -32,11 +25,6 @@ export default function Login() {
       setError("Password must be at least 6 characters");
       return;
     }
-    if (role === "student" && !isValidCollegeEmail(email)) {
-      setError("Please use a valid college email (.edu, .ac.in, etc.)");
-      return;
-    }
-
     setError("");
     setLoading(true);
 
@@ -45,8 +33,6 @@ export default function Login() {
         const result = await signup(email, password, role, email.split("@")[0]);
         if (result.error) {
           setError(result.error);
-        } else {
-          toast({ title: "Account created!", description: "Check your email to confirm your account before signing in." });
         }
       } else {
         const result = await login(email, password);
@@ -191,11 +177,6 @@ export default function Login() {
           </button>
         </p>
 
-        {role === "student" && (
-          <p className="mt-2 text-center text-xs text-muted-foreground">
-            Only college email addresses are accepted for students
-          </p>
-        )}
       </motion.div>
     </div>
   );
