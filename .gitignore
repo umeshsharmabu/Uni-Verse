@@ -24,3 +24,4 @@ account.txt
 *.sln
 *.sw?
 docs/DEPLOYMENT_SUPABASE_VERCEL.md
+docs/
