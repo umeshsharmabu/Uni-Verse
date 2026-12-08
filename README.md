@@ -64,3 +64,17 @@ storage, and registration/check-in transactions. Payments are not implemented.
 
 The frontend must never contain a Supabase service-role key. Keep privileged
 operations behind RLS-protected RPCs or a server-side function.
+
+## Android and iOS development
+
+Configure the public Supabase values in `.env.local`, then run:
+
+```sh
+npm ci
+npm run build
+npx cap sync
+```
+
+Open the Android project with `npx cap open android` and the iOS project
+with `npx cap open ios`. Run the development configuration in Android Studio
+or Xcode. Run the build and sync again after changing the web app.
