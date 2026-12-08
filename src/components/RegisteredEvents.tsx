@@ -44,8 +44,7 @@ export default function RegisteredEvents() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
-              onClick={() => setSelectedTicket({ eventId: reg.event_id, ticketId: reg.ticket_id })}
-              className="flex cursor-pointer gap-3 rounded-2xl bg-card p-3 transition-all hover:bg-muted/50 active:scale-[0.98]"
+              className="flex gap-3 rounded-2xl bg-card p-3"
             >
               <img
                 src={event.banner_image || "/placeholder.svg"}
@@ -64,8 +63,17 @@ export default function RegisteredEvents() {
                 </div>
                 <div className="flex items-center gap-1">
                   <span className="flex items-center gap-1 rounded-full bg-success/20 px-2 py-0.5 text-[10px] font-medium text-success">
-                    <Check className="h-3 w-3" /> {reg.status}
+                    {reg.status === "Confirmed" && <Check className="h-3 w-3" />} {reg.status}
                   </span>
+                  {reg.status === "Confirmed" && (
+                    <button
+                      type="button"
+                      className="min-h-11 px-2 text-sm font-medium text-primary"
+                      onClick={() => setSelectedTicket({ eventId: reg.event_id, ticketId: reg.ticket_id })}
+                    >
+                      View ticket
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -73,7 +81,9 @@ export default function RegisteredEvents() {
         })}
       </div>
 
-      {selectedTicket && (
+      {selectedTicket && registrations.some((reg) =>
+        reg.event_id === selectedTicket.eventId && reg.ticket_id === selectedTicket.ticketId && reg.status === "Confirmed"
+      ) && (
         <TicketView
           eventId={selectedTicket.eventId}
           ticketId={selectedTicket.ticketId}

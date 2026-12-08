@@ -13,6 +13,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [confirmation, setConfirmation] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
 
@@ -26,6 +27,7 @@ export default function Login() {
       return;
     }
     setError("");
+    setConfirmation(false);
     setLoading(true);
 
     try {
@@ -33,6 +35,10 @@ export default function Login() {
         const result = await signup(email, password, role, email.split("@")[0]);
         if (result.error) {
           setError(result.error);
+        } else if (result.needsEmailConfirmation) {
+          setConfirmation(true);
+          setIsSignUp(false);
+          setPassword("");
         }
       } else {
         const result = await login(email, password);
@@ -121,6 +127,12 @@ export default function Login() {
               className="h-12 rounded-xl border-border bg-secondary pl-10 text-foreground placeholder:text-muted-foreground focus:ring-primary"
             />
           </div>
+
+          {confirmation && (
+            <p role="status" className="text-sm text-muted-foreground">
+              Check your email, then return here and sign in.
+            </p>
+          )}
 
           {error && (
             <motion.p

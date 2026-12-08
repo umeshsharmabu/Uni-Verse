@@ -27,6 +27,14 @@ export default function RegisterDialog({ event, onClose }: Props) {
 
       onClose();
 
+      if (reg.status !== "Confirmed") {
+        toast({
+          title: reg.status === "Waitlisted" ? "You joined the waitlist" : "Registration is inactive",
+          description: event.title,
+        });
+        return;
+      }
+
       confetti({
         particleCount: 100,
         spread: 70,
