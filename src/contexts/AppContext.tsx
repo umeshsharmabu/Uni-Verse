@@ -21,7 +21,7 @@ interface AppContextType {
   refreshProfile: () => Promise<void>;
   refreshRegistrations: () => Promise<void>;
   login: (email: string, password: string) => Promise<{ error?: string }>;
-  signup: (email: string, password: string, role: "student" | "organisation", name: string) => Promise<{ error?: string }>;
+  signup: (email: string, password: string, role: "student" | "organisation", name: string) => Promise<{ error?: string; needsEmailConfirmation?: boolean }>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -93,9 +93,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       options: { data: { role, name } },
     });
     if (error) return { error: error.message };
-    if (!data.user || !data.session) {
-      return { error: "Account created, but no active session was returned. Please sign in." };
-    }
+    if (!data.user) return { error: "Account creation failed. Please try again." };
+    if (!data.session) return { needsEmailConfirmation: true };
     await loadUser(data.user.id);
     return {};
   }, [loadUser]);
